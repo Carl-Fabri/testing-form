@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Pruebas - Pentesting</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"], 
+        input[type="tel"],
+        input[type="url"],
+        select, 
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .checkbox-group {
+            margin: 10px 0;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de Registro - Pruebas</h1>
+        
+        <form action="procesar.php" method="POST" id="testForm">
+            
+            <div class="form-group">
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono">
+            </div>
+
+            <div class="form-group">
+                <label for="edad">Edad:</label>
+                <input type="text" id="edad" name="edad" pattern="[0-9]+" title="Solo números">
+            </div>
+
+            <div class="form-group">
+                <label for="pais">País:</label>
+                <select id="pais" name="pais">
+                    <option value="">Seleccionar país</option>
+                    <option value="argentina">Argentina</option>
+                    <option value="colombia">Colombia</option>
+                    <option value="mexico">México</option>
+                    <option value="peru">Perú</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="website">Sitio web personal:</label>
+                <input type="url" id="website" name="website" placeholder="https://ejemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="comentarios">Comentarios adicionales:</label>
+                <textarea id="comentarios" name="comentarios" rows="4" placeholder="Escribe tus comentarios aquí..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="archivo">Subir archivo:</label>
+                <input type="file" id="archivo" name="archivo" accept=".pdf,.doc,.docx,.txt">
+            </div>
+
+            <!-- Campo oculto para testing -->
+            <input type="hidden" name="user_id" value="12345">
+            <input type="hidden" name="session_token" value="abc123def456">
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="newsletter" name="newsletter" value="1">
+                <label for="newsletter">Suscribirme al boletín de noticias</label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terminos" name="terminos" value="1" required>
+                <label for="terminos">Acepto los términos y condiciones</label>
+            </div>
+
+            <input type="submit" value="Enviar Formulario">
+        </form>
+
+        <div class="note">
+            <strong>Nota:</strong> Este formulario es para propósitos de testing y pentesting. 
+            Los datos enviados pueden ser utilizados para pruebas de seguridad.
+            <br><br>
+            <strong>Posibles vectores de ataque a probar:</strong>
+            <ul>
+                <li>SQL Injection en campos de texto</li>
+                <li>XSS (Cross-Site Scripting) en campos de entrada</li>
+                <li>CSRF (Cross-Site Request Forgery)</li>
+                <li>File Upload vulnerabilities</li>
+                <li>Input validation bypass</li>
+                <li>Hidden field manipulation</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript simple para validación adicional
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            const edad = document.getElementById('edad').value;
+            
+            if (edad && (isNaN(edad) || edad < 0 || edad > 120)) {
+                alert('Por favor ingresa una edad válida');
+                e.preventDefault();
+                return false;
+            }
+            
+            // Aquí podrías agregar más validaciones del lado del cliente
+            console.log('Formulario enviado con método POST');
+        });
+    </script>
+</body>
+</html>
